@@ -110,6 +110,9 @@ put('team',table(head,names.map((n,i)=>score(n,a.filter(r=>r.p[i])))))
 put('heroesTable',table(['Герой',...head.slice(1)],uniq(ps.map(hero)).map(n=>score(portrait(n),a.filter(r=>hero(r.p[focus])==n))).sort((a,b)=>b[1]-a[1])))
 put('chart',uniq(all.map(month)).sort().map(m=>{let g=all.filter(r=>month(r)==m);return '<button onclick="pick(\''+m+'\')" title="'+m+' • '+wins(g)+' из '+g.length+'">'+Math.round(wins(g)*100/g.length)+'%<i style="height:'+wins(g)*72/g.length+'%;'+($('month').value==m?'background:white':'')+'"></i>'+m.slice(5)+'.'+m.slice(2,4)+'</button>'}).join('')||'Нет игр')
 const full=active.length===5
+$('team').parentElement.hidden=full
+$('chart').closest('.grid').style.gridTemplateColumns=full?'minmax(0,1fr)':''
+$('heroesTable').previousElementSibling.textContent=full?'Пикнутые герои':'Герои выбранного игрока'
 put('title','История матчей · '+(full?'Вся пятёрка':names[focus]))
 if(full&&a.length){
 put('history',table(['Дата','Матч','Режим','Итог',...names],a.map(r=>[new Date(r.time*1000).toLocaleDateString('ru'),'<a target=_blank rel=noopener href="https://www.dotabuff.com/matches/'+r.id+'">'+r.id+'</a>',r.mode==7?'Ranked':'Battle Cup',r.win?'<b class=w>Победа</b>':'<span class=l>Поражение</span>',...r.p.map(p=>'<div class="teampick">'+portrait(hero(p))+'<small title="Убийства / смерти / помощи">'+([p.kills,p.deaths,p.assists].every(Number.isFinite)?[p.kills,p.deaths,p.assists].join('/'):'—')+'</small></div>')])))
